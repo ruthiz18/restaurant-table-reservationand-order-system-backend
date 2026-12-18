@@ -23,12 +23,12 @@ public class WaiterService {
     public static final String SAVED = "Waiter saved successfully";
     public static final String UPDATED = "Waiter updated successfully";
     public static final String DELETED = "Waiter deleted successfully";
-    public static final String NOT_FOUND = "No waiter exists with that id";
+    public static final String NOT_FOUND = "The waiter with that id does not exist";
     public static final String FIELDS_REQUIRED = "Please give both a first name and a last name";
-    public static final String SHIFT_NOT_FOUND = "No shift exists with that id";
+    public static final String SHIFT_NOT_FOUND = "That shift does not exist";
     public static final String ALREADY_HAS_SHIFT = "The waiter already has that shift";
     public static final String SHIFT_ADDED = "Shift added to the waiter";
-    public static final String TABLE_NUMBER_NOT_FOUND = "No dining table exists with that table number";
+    public static final String TABLE_NUMBER_NOT_FOUND = "The dining table with that tableNumber does not exist";
     public static final String TABLE_TAKEN = "That dining table is taken by another waiter";
     public static final String TABLE_CHANGED = "Dining table changed successfully";
     public static final String IN_USE = "This waiter still has reservations, please delete them first";

@@ -17,7 +17,7 @@ public class DiningTableService {
     public static final String SAVED = "Dining table saved successfully";
     public static final String UPDATED = "Dining table updated successfully";
     public static final String DELETED = "Dining table deleted successfully";
-    public static final String NOT_FOUND = "No dining table exists with that id";
+    public static final String NOT_FOUND = "The dining table with that id does not exist";
     public static final String NUMBER_REQUIRED = "Please give a table number of at least 1";
     public static final String IN_USE = "A waiter is still assigned to this dining table, please remove them first";
 

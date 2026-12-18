@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import kigali.restaurant.rw.domain.Guest;
 import kigali.restaurant.rw.domain.Reservation;
@@ -26,13 +27,13 @@ public class ReservationService {
     public static final String UPDATED = "Reservation updated successfully";
     public static final String DELETED = "Reservation deleted successfully";
     public static final String STATUS_UPDATED = "Reservation status updated successfully";
-    public static final String NOT_FOUND = "No reservation exists with that id";
-    public static final String HAS_TABLE_ORDERS = "This reservation still has table orders, please delete them first";
+    public static final String NOT_FOUND = "The reservation with that id does not exist";
+    public static final String HAS_TABLE_ORDERS = "That reservation has table orders, delete them first";
     public static final String FIELDS_REQUIRED = "Please give a reservation date, a time slot and a party size of at least 1";
     public static final String GUEST_ID_REQUIRED = "Please say which guest is booking";
     public static final String WAITER_ID_REQUIRED = "Please say which waiter will serve the table";
-    public static final String PAST_DATE = "The reservation date cannot be in the past";
-    public static final String WAITER_BOOKED = "That waiter is already booked on that date";
+    public static final String PAST_DATE = "Reservation date cannot be in the past";
+    public static final String WAITER_BOOKED = "Waiter is already booked on that date";
     public static final String CANNOT_CHANGE_PREFIX = "Cannot change status from ";
     public static final String INVALID_DATE = "Start and end must be dates written as yyyy-MM-dd";
     public static final String INVALID_DAY = "The date must be written as yyyy-MM-dd";
@@ -191,6 +192,7 @@ public class ReservationService {
     }
 
     // F2
+    @Transactional
     public String cancelDay(UUID waiterId,  LocalDate date){
         // null means unknown waiter
         if(!waiterRepo.existsById(waiterId)){

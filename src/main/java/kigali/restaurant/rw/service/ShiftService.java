@@ -16,7 +16,7 @@ public class ShiftService{
     public static final String SAVED = "Shift saved successfully";
     public static final String UPDATED = "Shift updated successfully";
     public static final String DELETED = "Shift deleted successfully";
-    public static final String NOT_FOUND = "No shift exists with that id";
+    public static final String NOT_FOUND = "The shift with that id does not exist";
     public static final String NAME_REQUIRED = "Shift name is required";
     public static final String IN_USE = "Some waiters still hold this shift, please remove it from them first";
 

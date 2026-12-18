@@ -19,8 +19,8 @@ public class TableOrderService {
 
     public static final String SAVED = "Table order saved successfully";
     public static final String DELETED = "Table order deleted successfully";
-    public static final String NOT_FOUND = "No table order exists with that id";
-    public static final String NOT_SEATED = "Orders can only be added once the guests are seated";
+    public static final String NOT_FOUND = "The table order with that id does not exist";
+    public static final String NOT_SEATED = "Table orders are only for SEATED reservations";
     public static final String FIELDS_REQUIRED = "Please give a dish name and a quantity of at least 1";
     public static final String RESERVATION_ID_REQUIRED = "Please say which reservation this order belongs to";
 
@@ -47,7 +47,7 @@ public class TableOrderService {
         if(reservation.getStatus() != ReservationStatus.SEATED){
             return NOT_SEATED;
         }
-        tableOrder.setOrderDate(LocalDate.now());
+        tableOrder.setOrderedDate(LocalDate.now());
         tableOrder.setReservation(reservation);
         tableOrderRepo.save(tableOrder);
         return SAVED;

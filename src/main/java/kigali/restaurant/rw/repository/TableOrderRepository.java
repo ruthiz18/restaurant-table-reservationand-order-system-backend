@@ -16,6 +16,6 @@ public interface TableOrderRepository extends JpaRepository<TableOrder,  UUID>{
     boolean existsByReservation(Reservation reservation);
 
     // E2
-    @Query("SELECT o FROM TableOrder o WHERE o.reservation.guest.phone = :phone ORDER BY o.orderDate DESC, o.dishName ASC")
+    @Query("SELECT o FROM TableOrder o WHERE o.reservation.guest.phone = :phone ORDER BY o.orderedDate DESC, o.dishName ASC")
     List<TableOrder> findByGuestPhone(@Param("phone") String phone);
 }

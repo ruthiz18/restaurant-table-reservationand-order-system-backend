@@ -30,7 +30,7 @@ public class TableOrder {
     private int quantity;
 
     @Column(name = "order_date")
-    private LocalDate orderDate;
+    private LocalDate orderedDate;
 
     @ManyToOne
     @JoinColumn(name = "reservation_id")
@@ -68,12 +68,12 @@ public class TableOrder {
         this.quantity  =  quantity;
     }
 
-    public LocalDate getOrderDate(){
-        return orderDate;
+    public LocalDate getOrderedDate(){
+        return orderedDate;
     }
 
-    public void setOrderDate(LocalDate orderDate){
-        this.orderDate  =  orderDate;
+    public void setOrderedDate(LocalDate orderedDate){
+        this.orderedDate  =  orderedDate;
     }
 
     public Reservation getReservation(){

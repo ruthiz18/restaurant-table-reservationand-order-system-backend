@@ -1,6 +1,5 @@
 package kigali.restaurant.rw.repository;
 
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.repository.query.Param;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.jpa.repository.Modifying;
@@ -36,11 +35,10 @@ public interface ReservationRepository extends JpaRepository<Reservation,  UUID>
 
     // F2
     @Modifying
-    @Transactional
     @Query("""
             UPDATE Reservation r SET r.status = :withdrawn
             WHERE r.waiter.id = :waiterId AND r.reservationDate = :date
-              AND r.status NOT IN (:seated, :withdrawn)
+              AND r.status <> :seated
             """)
     int cancelDay(@Param("waiterId") UUID waiterId, @Param("date") LocalDate date,
                   @Param("seated") ReservationStatus seated, @Param("withdrawn") ReservationStatus withdrawn);

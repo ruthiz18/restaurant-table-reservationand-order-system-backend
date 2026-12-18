@@ -18,7 +18,7 @@ public class GuestService{
     public static final String SAVED = "Guest saved successfully";
     public static final String UPDATED = "Guest updated successfully";
     public static final String DELETED = "Guest deleted successfully";
-    public static final String NOT_FOUND = "No guest exists with that id";
+    public static final String NOT_FOUND = "The guest with that id does not exist";
     public static final String FIELDS_REQUIRED = "Please give a first name, a last name and a phone number";
     public static final String PHONE_TAKEN = "A guest with that phone already exists";
     public static final String IN_USE = "This guest still has reservations, please delete them first";
